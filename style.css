@@ -7,6 +7,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: 'Fraunces';
   src: url('fonts/Fraunces_400Regular_Italic.woff2') format('woff2');
@@ -14,6 +15,7 @@
   font-style: italic;
   font-display: swap;
 }
+
 @font-face {
   font-family: 'Manrope';
   src: url('fonts/Manrope_500Medium.woff2') format('woff2');
@@ -21,6 +23,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: 'Manrope';
   src: url('fonts/Manrope_700Bold.woff2') format('woff2');
@@ -63,52 +66,17 @@ body {
   padding: 3.5rem 1.5rem 3rem;
 }
 
-/* --- header: the Northern Crown --------------------------------------------- */
-
-.crown {
-  display: block;
-  width: 132px;
-  height: 60px;
-  overflow: visible;
-}
-.crown line {
-  stroke: var(--gilt);
-  stroke-width: 0.8;
-  stroke-opacity: 0.45;
-}
-.crown circle {
-  fill: #fff8e7;
-}
-.crown .gemma {
-  fill: #fff3d0;
-  filter: drop-shadow(0 0 4px rgba(255, 231, 174, 0.9));
-  transform-origin: 66px 50px;
-  animation: twinkle 3.6s ease-in-out infinite;
-}
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .crown .gemma {
-    animation: none;
-  }
-}
-
 .title {
   margin: 1.25rem 0 0.2rem;
   font: 600 2.75rem/1.05 var(--serif);
   letter-spacing: -0.01em;
 }
+
 .title a {
   color: inherit;
   text-decoration: none;
 }
+
 .tagline {
   margin: 0;
   font: italic 400 1.2rem/1.4 var(--serif);
@@ -122,11 +90,113 @@ nav {
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--rule);
 }
+
 nav a {
   color: var(--muted);
   text-decoration: none;
   padding-bottom: 0.2rem;
 }
+
 nav a:hover {
   color: var(--parchment);
+}
+
+nav a[aria-current='page'] {
+  color: var(--parchment);
+  border-bottom: 1px solid var(--gilt);
+}
+
+/* --- text ------------------------------------------------------------------- */
+
+main {
+  margin-top: 2.25rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font: 600 2rem/1.15 var(--serif);
+}
+
+h2 {
+  margin: 2.6rem 0 0.6rem;
+  font: 600 1.4rem/1.25 var(--serif);
+}
+
+h3 {
+  margin: 1.6rem 0 0.3rem;
+  font: 700 1.0625rem/1.4 var(--sans);
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 0.9rem;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+.lede {
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.meta {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.summary {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--gilt);
+  background: rgba(26, 27, 71, 0.55);
+}
+
+.summary p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--gilt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #f6dfa6;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gilt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding-top: 2.5rem;
+  }
+
+  .title {
+    font-size: 2.3rem;
+  }
 }
